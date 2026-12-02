@@ -2213,7 +2213,8 @@ class FaceTrackerEngine:
 
             if emb is not None:
                 vis_embeddings = [emb]
-                if is_blk or enr:
+                # Skip re-extracting single-photo profiles on startup when embedding is already cached
+                if (is_blk or enr) and len(crops) > 1:
                     for c_img in crops[:8]:
                         c_emb = self._extract_crop_embedding(c_img)
                         if c_emb is not None:
